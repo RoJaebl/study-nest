@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Movie } from './entities/movie.entity';
-import { CreatemovieDto } from './dto/create-movie.dto';
+import { CreateMovieDto } from './dto/create-movie.dto';
 
 @Injectable()
 export class MoviesService {
@@ -23,7 +23,7 @@ export class MoviesService {
     this.movies = this.movies.filter((movie) => movie.id !== +id);
   }
 
-  create(movieDate: CreatemovieDto) {
+  create(movieDate: CreateMovieDto) {
     this.movies.push({
       id: this.movies.length + 1,
       ...movieDate,
