@@ -8,6 +8,6 @@ export class CreateMovieDto {
   readonly year: number;
 
   @IsOptional()
-  @IsArray({ each: true })
+  @IsArray()
   readonly genres: string[];
 }

@@ -26,13 +26,13 @@ export class MoviesController {
   }
 
   @Get('/:id')
-  getOne(@Param('id') movieId: string): Movie | undefined {
-    console.log(typeof movieId);
-    return this.moviesService.getOne(+movieId);
+  getOne(@Param('id') movieId: number): Movie | undefined {
+    return this.moviesService.getOne(movieId);
   }
 
   @Post()
   create(@Body() movieData: CreateMovieDto) {
+    console.log(movieData);
     return this.moviesService.create(movieData);
   }
 
